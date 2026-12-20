@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="Helvetica, Arial, sans-serif">
+<rect width="1000" height="640" fill="#ffffff"/>
+<text x="500" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1a1a1a">The machine we are monitoring, and where each sensor sits</text>
+<text x="500" y="55" text-anchor="middle" font-size="13.5" fill="#555">Six switches arranged as three pairs. Each pair feeds one wire of the motor. Every fault is one switch stuck, or one pair running hot.</text>
+
+<!-- left notes -->
+<text x="28" y="132" font-size="12.5" font-weight="700" fill="#1e8449">5 sensors that work</text>
+<text x="28" y="151" font-size="11.5" fill="#333">Ia, Ib  —  current in</text>
+<text x="28" y="166" font-size="11.5" fill="#333">two of the three wires</text>
+<text x="28" y="186" font-size="11.5" fill="#333">T1, T2, T3  —  heat of</text>
+<text x="28" y="201" font-size="11.5" fill="#333">each switch pair</text>
+
+<rect x="24" y="428" width="212" height="70" rx="8" fill="#fff8e1" stroke="#dcc275" stroke-width="1.5"/>
+<text x="34" y="449" font-size="11.5" font-weight="700" fill="#7a5c10">3 more sensors exist</text>
+<text x="34" y="466" font-size="11" fill="#7a5c10">VDC, IDC, VD. They barely move</text>
+<text x="34" y="481" font-size="11" fill="#7a5c10">at all — effectively dead.</text>
+
+<!-- supply -->
+<rect x="150" y="216" width="76" height="68" rx="8" fill="#eef2f7" stroke="#334155" stroke-width="2"/>
+<text x="188" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1a1a">15 V</text>
+<text x="188" y="263" text-anchor="middle" font-size="11.5" fill="#444">DC supply</text>
+<path d="M188 216 V95 H655" stroke="#c0392b" stroke-width="3" fill="none"/>
+<path d="M188 284 V400 H655" stroke="#2c3e50" stroke-width="3" fill="none"/>
+<text x="248" y="86" font-size="12" font-weight="600" fill="#c0392b">+ 15 V rail</text>
+<text x="248" y="419" font-size="12" font-weight="600" fill="#2c3e50">0 V rail (ground)</text>
+
+<!-- ============ HB1 ============ -->
+<rect x="245" y="118" width="110" height="252" rx="10" fill="#f7f9fb" stroke="#ccd6e0" stroke-width="1.5"/>
+<text x="300" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c3e50">PAIR 1 (HB1)</text>
+<path d="M300 95 V148" stroke="#c0392b" stroke-width="2.5" fill="none"/>
+<rect x="258" y="148" width="84" height="38" rx="5" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="300" y="172" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">S1 upper</text>
+<path d="M300 186 V300" stroke="#2c3e50" stroke-width="2.5" fill="none"/>
+<circle cx="300" cy="217" r="4.2" fill="#1f6feb"/>
+<rect x="258" y="300" width="84" height="38" rx="5" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="300" y="324" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">S2 lower</text>
+<path d="M300 338 V400" stroke="#2c3e50" stroke-width="2.5" fill="none"/>
+<rect x="277.5" y="341" width="5" height="14" rx="2.5" fill="#e67e22"/>
+<circle cx="280" cy="356" r="5.5" fill="#e67e22"/>
+<text x="292" y="360" font-size="12" font-weight="700" fill="#a85a12">T1</text>
+
+<!-- ============ HB2 ============ -->
+<rect x="395" y="118" width="110" height="252" rx="10" fill="#f7f9fb" stroke="#ccd6e0" stroke-width="1.5"/>
+<text x="450" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c3e50">PAIR 2 (HB2)</text>
+<path d="M450 95 V148" stroke="#c0392b" stroke-width="2.5" fill="none"/>
+<rect x="408" y="148" width="84" height="38" rx="5" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="450" y="172" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">S3 upper</text>
+<path d="M450 186 V300" stroke="#2c3e50" stroke-width="2.5" fill="none"/>
+<circle cx="450" cy="217" r="4.2" fill="#1f6feb"/>
+<rect x="408" y="300" width="84" height="38" rx="5" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="450" y="324" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">S4 lower</text>
+<path d="M450 338 V400" stroke="#2c3e50" stroke-width="2.5" fill="none"/>
+<rect x="427.5" y="341" width="5" height="14" rx="2.5" fill="#e67e22"/>
+<circle cx="430" cy="356" r="5.5" fill="#e67e22"/>
+<text x="442" y="360" font-size="12" font-weight="700" fill="#a85a12">T2</text>
+
+<!-- ============ HB3 ============ -->
+<rect x="545" y="118" width="110" height="252" rx="10" fill="#f7f9fb" stroke="#ccd6e0" stroke-width="1.5"/>
+<text x="600" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c3e50">PAIR 3 (HB3)</text>
+<path d="M600 95 V148" stroke="#c0392b" stroke-width="2.5" fill="none"/>
+<rect x="558" y="148" width="84" height="38" rx="5" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="600" y="172" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">S5 upper</text>
+<path d="M600 186 V300" stroke="#2c3e50" stroke-width="2.5" fill="none"/>
+<circle cx="600" cy="217" r="4.2" fill="#1f6feb"/>
+<rect x="558" y="300" width="84" height="38" rx="5" fill="#ffffff" stroke="#2c3e50" stroke-width="2"/>
+<text x="600" y="324" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1a1a">S6 lower</text>
+<path d="M600 338 V400" stroke="#2c3e50" stroke-width="2.5" fill="none"/>
+<rect x="577.5" y="341" width="5" height="14" rx="2.5" fill="#e67e22"/>
+<circle cx="580" cy="356" r="5.5" fill="#e67e22"/>
+<text x="592" y="360" font-size="12" font-weight="700" fill="#a85a12">T3</text>
+
+<!-- phase wires -->
+<path d="M300 217 H375 V480 H752" stroke="#1f6feb" stroke-width="2.8" fill="none"/>
+<path d="M450 217 H525 V450 H742" stroke="#1f6feb" stroke-width="2.8" fill="none"/>
+<path d="M600 217 H690 V420 H752" stroke="#1f6feb" stroke-width="2.8" fill="none"/>
+<text x="318" y="210" font-size="11.5" font-weight="700" fill="#1f6feb">wire A</text>
+<text x="468" y="210" font-size="11.5" font-weight="700" fill="#1f6feb">wire B</text>
+<text x="618" y="210" font-size="11.5" font-weight="700" fill="#1f6feb">wire C</text>
+
+<!-- current sensors -->
+<circle cx="560" cy="480" r="13" fill="#ffffff" stroke="#27ae60" stroke-width="2.8"/>
+<text x="560" y="508" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e8449">Ia</text>
+<circle cx="628" cy="450" r="13" fill="#ffffff" stroke="#27ae60" stroke-width="2.8"/>
+<text x="628" y="428" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e8449">Ib</text>
+<text x="690" y="409" font-size="10.5" fill="#999">wire C has no sensor</text>
+
+<!-- motor -->
+<circle cx="790" cy="450" r="48" fill="#f0f4f8" stroke="#2c3e50" stroke-width="2.5"/>
+<text x="790" y="446" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">MOTOR</text>
+<text x="790" y="464" text-anchor="middle" font-size="10.5" fill="#555">(PMSM)</text>
+
+<!-- legend -->
+<line x1="24" y1="524" x2="976" y2="524" stroke="#e2e8ee" stroke-width="1.5"/>
+<text x="24" y="548" font-size="13.5" font-weight="700" fill="#1a1a1a">The 9 conditions that were recorded</text>
+
+<text x="24" y="576" font-size="12" font-weight="700" fill="#1e8449">Healthy</text>
+<text x="24" y="596" font-size="11.5" fill="#333">F0 — nothing wrong</text>
+
+<text x="190" y="576" font-size="12" font-weight="700" fill="#b8860b">Switch stuck OFF</text>
+<text x="190" y="596" font-size="11.5" fill="#333">F1 — S3 (pair 2, upper)</text>
+<text x="190" y="614" font-size="11.5" fill="#333">F2 — S6 (pair 3, lower)</text>
+
+<text x="430" y="576" font-size="12" font-weight="700" fill="#c0392b">Switch stuck ON</text>
+<text x="430" y="596" font-size="11.5" fill="#333">F3 — S2 (pair 1, lower)</text>
+<text x="430" y="614" font-size="11.5" fill="#333">F4 — S3 (pair 2, upper)</text>
+<text x="430" y="632" font-size="11.5" fill="#333">F5 — S5 (pair 3, upper)</text>
+
+<text x="700" y="576" font-size="12" font-weight="700" fill="#a85a12">Pair running hot</text>
+<text x="700" y="596" font-size="11.5" fill="#333">F6 — pair 1 hot</text>
+<text x="700" y="614" font-size="11.5" fill="#333">F7 — pairs 1 and 2 hot</text>
+<text x="700" y="632" font-size="11.5" fill="#333">F8 — pair 3 hot</text>
+</svg>

@@ -1,0 +1,192 @@
+[   0.00m] [INFO ] ==============================================================================
+[   0.00m] [INFO ] PMSM INVERTER FAULT DIAGNOSIS - REPRODUCIBLE EXPERIMENT
+[   0.00m] [INFO ] ==============================================================================
+[   0.00m] [INFO ] output directory : /Users/chinmayakumarpalo/Desktop/PMSM_Experiment/pmsm_results_20261219_201337
+[   0.00m] [INFO ] mode             : FULL
+[   0.00m] [INFO ] worker threads   : 7
+[   0.00m] [INFO ] libraries        : numpy=2.5.4, pandas=3.1.0, scipy=1.18.1, sklearn=1.9.1, imblearn=0.14.2, xgboost=3.4.1, lightgbm=4.7.0, python=3.12.0
+[   0.00m] [INFO ] ==============================================================================
+[   0.00m] [INFO ] STAGE 1/19 - setup and provenance
+[   0.00m] [INFO ] ==============================================================================
+[   0.00m] [INFO ] extracting PMSM-inverter-fault-diagnosis-3.0.zip ...
+[   0.00m] [INFO ] dataset root: /Users/chinmayakumarpalo/Desktop/PMSM_Experiment/pmsm_dataset_extracted/PMSM-inverter-fault-diagnosis-3.0
+[   0.00m] [INFO ]   F0  NORMAL_OP.csv              n= 4295  wall= 439.0s  fs= 9.78 Hz
+[   0.00m] [INFO ]   F1  HB2_HIGH_SIDE_OC.csv       n=  692  wall=  70.6s  fs= 9.80 Hz
+[   0.00m] [INFO ]   F2  HB3_LOW_SIDE_OC.csv        n= 1122  wall= 114.6s  fs= 9.79 Hz
+[   0.00m] [INFO ]   F3  HB1_LOW_SIDE_SC.csv        n=  407  wall=  41.5s  fs= 9.80 Hz
+[   0.00m] [INFO ]   F4  HB2_HIGH_SIDE_SC.csv       n=  341  wall=  34.8s  fs= 9.81 Hz
+[   0.00m] [INFO ]   F5  HB3_HIGH_SIDE_SC.csv       n=  412  wall=  42.0s  fs= 9.81 Hz
+[   0.00m] [INFO ]   F6  HB1_OVER_TEMP.csv          n=  854  wall=  87.2s  fs= 9.79 Hz
+[   0.00m] [INFO ]   F7  HB1&2_OVER_TEMP.csv        n= 1735  wall= 177.3s  fs= 9.79 Hz
+[   0.00m] [INFO ]   F8  HB3_OVER_TEMP.csv          n= 1034  wall= 105.6s  fs= 9.79 Hz
+[   0.00m] [INFO ]   integrity OK: parsed runs reproduce dataset_CSV.csv exactly (10892 rows)
+[   0.00m] [INFO ]   thermistor refit on 3067 points: A=-5.5227e-04 B=5.4218e-04 C=-1.4898e-06 (MAE 2.91 C)
+[   0.00m] [INFO ] ==============================================================================
+[   0.00m] [INFO ] STAGE 2/19 - dataset description
+[   0.00m] [INFO ] ==============================================================================
+[   0.00m] [INFO ]   acquisition order was F0 -> F1 -> F2 -> F6 -> F7 -> F8 -> F3 -> F4 -> F5  (NOT F0..F8; the rig heated and cooled across the session)
+[   0.00m] [INFO ]   electrical 9.55 Hz vs sampling 9.79 Hz -> aliased beat near 0.25 Hz; measured dominant component 0.214 Hz
+[   0.00m] [INFO ] ==============================================================================
+[   0.00m] [INFO ] STAGE 3/19 - confound diagnostics
+[   0.00m] [INFO ] ==============================================================================
+[   0.00m] [INFO ]   the three short-circuit conditions, recorded back to back: F3 at t+61min dT1=+11.3, F4 at t+63min dT1=+5.6, F5 at t+67min dT1=+2.8
+[   0.00m] [INFO ]   15 of 81 features flagged as possible recording fingerprints (strong separation + tracks acquisition clock across conditions they cannot physically distinguish)
+[   0.00m] [INFO ] ==============================================================================
+[   0.00m] [INFO ] STAGE 4/19 - window viability and feature catalogue
+[   0.00m] [INFO ] ==============================================================================
+[   0.01m] [INFO ]   window viability probed over [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 10.0]; study uses [1.0, 2.0, 3.0, 5.0] (primary 5.0 s)
+[   0.01m] [INFO ] ==============================================================================
+[   0.01m] [INFO ] STAGE 5/19 - classifier baselines
+[   0.01m] [INFO ] ==============================================================================
+[   0.02m] [INFO ]     DecisionTree           window 1.0s  macro F1 0.9632  (1s)
+[   0.02m] [INFO ]     GaussianNB             window 1.0s  macro F1 0.9626  (1s)
+[   0.02m] [INFO ]     SVM-RBF                window 1.0s  macro F1 0.9503  (1s)
+[   0.03m] [INFO ]     kNN                    window 1.0s  macro F1 0.8433  (1s)
+[   0.09m] [INFO ]     LogisticRegression     window 1.0s  macro F1 0.9430  (5s)
+[   0.17m] [INFO ]     XGBoost                window 1.0s  macro F1 0.9648  (9s)
+[   0.34m] [INFO ]     LightGBM               window 1.0s  macro F1 0.9647  (19s)
+[   0.35m] [INFO ]     ExtraTrees             window 1.0s  macro F1 0.9925  (20s)
+[   0.46m] [INFO ]     RandomForest           window 1.0s  macro F1 0.9869  (27s)
+[   0.50m] [INFO ]     BalancedRandomForest   window 1.0s  macro F1 0.9813  (28s)
+[   0.89m] [INFO ]     HistGradientBoosting   window 1.0s  macro F1 0.9645  (52s)
+[   1.86m] [INFO ]     Stacking               window 1.0s  macro F1 0.9889  (106s)
+[   1.86m] [INFO ]   .. baselines (window 1.0s) 12/48 (25%)
+[   1.87m] [INFO ]     kNN                    window 2.0s  macro F1 0.8813  (1s)
+[   1.87m] [INFO ]     DecisionTree           window 2.0s  macro F1 0.9307  (1s)
+[   1.87m] [INFO ]     GaussianNB             window 2.0s  macro F1 0.9494  (1s)
+[   1.87m] [INFO ]     SVM-RBF                window 2.0s  macro F1 0.9677  (1s)
+[   1.92m] [INFO ]     LogisticRegression     window 2.0s  macro F1 0.9685  (4s)
+[   2.01m] [INFO ]     XGBoost                window 2.0s  macro F1 0.9455  (8s)
+[   2.16m] [INFO ]     LightGBM               window 2.0s  macro F1 0.9535  (18s)
+[   2.18m] [INFO ]     ExtraTrees             window 2.0s  macro F1 0.9941  (19s)
+[   2.30m] [INFO ]     RandomForest           window 2.0s  macro F1 0.9917  (26s)
+[   2.32m] [INFO ]     BalancedRandomForest   window 2.0s  macro F1 0.9899  (27s)
+[   2.68m] [INFO ]     HistGradientBoosting   window 2.0s  macro F1 0.9570  (49s)
+[   3.60m] [INFO ]     Stacking               window 2.0s  macro F1 0.9923  (100s)
+[   3.60m] [INFO ]   .. baselines (window 2.0s) 24/48 (50%)
+[   3.61m] [INFO ]     DecisionTree           window 3.0s  macro F1 0.9504  (1s)
+[   3.61m] [INFO ]     kNN                    window 3.0s  macro F1 0.9339  (1s)
+[   3.61m] [INFO ]     GaussianNB             window 3.0s  macro F1 0.9407  (1s)
+[   3.61m] [INFO ]     SVM-RBF                window 3.0s  macro F1 0.9738  (1s)
+[   3.65m] [INFO ]     LogisticRegression     window 3.0s  macro F1 0.9633  (3s)
+[   3.74m] [INFO ]     XGBoost                window 3.0s  macro F1 0.9623  (8s)
+[   3.88m] [INFO ]     LightGBM               window 3.0s  macro F1 0.9655  (16s)
+[   3.91m] [INFO ]     ExtraTrees             window 3.0s  macro F1 0.9936  (19s)
+[   4.03m] [INFO ]     RandomForest           window 3.0s  macro F1 0.9908  (26s)
+[   4.06m] [INFO ]     BalancedRandomForest   window 3.0s  macro F1 0.9900  (27s)
+[   4.40m] [INFO ]     HistGradientBoosting   window 3.0s  macro F1 0.9556  (48s)
+[   5.27m] [INFO ]     Stacking               window 3.0s  macro F1 0.9938  (97s)
+[   5.27m] [INFO ]   .. baselines (window 3.0s) 36/48 (75%)
+[   5.28m] [INFO ]     DecisionTree           window 5.0s  macro F1 0.9399  (1s)
+[   5.28m] [INFO ]     kNN                    window 5.0s  macro F1 0.9630  (1s)
+[   5.29m] [INFO ]     SVM-RBF                window 5.0s  macro F1 0.9697  (1s)
+[   5.29m] [INFO ]     GaussianNB             window 5.0s  macro F1 0.8564  (1s)
+[   5.32m] [INFO ]     LogisticRegression     window 5.0s  macro F1 0.9570  (3s)
+[   5.41m] [INFO ]     XGBoost                window 5.0s  macro F1 0.9758  (7s)
+[   5.53m] [INFO ]     LightGBM               window 5.0s  macro F1 0.9472  (14s)
+[   5.59m] [INFO ]     ExtraTrees             window 5.0s  macro F1 0.9966  (19s)
+[   5.71m] [INFO ]     RandomForest           window 5.0s  macro F1 0.9931  (26s)
+[   5.73m] [INFO ]     BalancedRandomForest   window 5.0s  macro F1 0.9909  (27s)
+[   6.07m] [INFO ]     HistGradientBoosting   window 5.0s  macro F1 0.9661  (47s)
+[   6.88m] [INFO ]     Stacking               window 5.0s  macro F1 0.9929  (94s)
+[   6.88m] [INFO ]   .. baselines (window 5.0s) 48/48 (100%)
+[   6.88m] [INFO ]   reference model at 5.0s window: ExtraTrees (blocked macro F1 0.9966 +/- 0.0091)
+[   6.88m] [INFO ] ==============================================================================
+[   6.88m] [INFO ] STAGE 6/19 - sensor modality arms (physics check)
+[   6.88m] [INFO ] ==============================================================================
+[   8.25m] [INFO ]   electrical conditions: current 0.9945 vs relative temperature 0.9601 -> physics ordering HOLDS
+[   8.25m] [INFO ] ==============================================================================
+[   8.25m] [INFO ] STAGE 7/19 - leakage ablation
+[   8.25m] [INFO ] ==============================================================================
+[   8.75m] [INFO ]   E_per_sample_shuffled_random_CV  macro F1 = 0.9894 +/- 0.0026
+[   9.22m] [INFO ]   F_per_sample_blocked_purged      macro F1 = 0.9784 +/- 0.0186
+[   9.50m] [INFO ]   D_blocked_purged_plus_rowindex   macro F1 = 0.9975 +/- 0.0080
+[   9.51m] [INFO ]   C_blocked_purged                 macro F1 = 0.9966 +/- 0.0091
+[   9.51m] [INFO ]   B_blocked_no_purge               macro F1 = 0.9963 +/- 0.0091
+[   9.51m] [INFO ]   A_shuffled_random_CV             macro F1 = 1.0000 +/- 0.0000
+[   9.51m] [INFO ]   ==> windowed representation: shuffled CV is optimistic by +0.0034 macro F1
+[   9.51m] [INFO ]   ==> per-sample representation (how the dataset is normally used): shuffled CV is optimistic by +0.0110 macro F1
+[   9.51m] [INFO ] ==============================================================================
+[   9.51m] [INFO ] STAGE 8/19 - temperature representation ablation
+[   9.51m] [INFO ] ==============================================================================
+[   9.81m] [INFO ]   absolute_T   clean=0.9950  +10C=0.5328
+[   9.81m] [INFO ]   relative_T   clean=0.9934  +10C=0.9934
+[   9.81m] [INFO ]   both_T       clean=0.9963  +10C=0.7440
+[   9.81m] [INFO ] ==============================================================================
+[   9.81m] [INFO ] STAGE 9/19 - surrogate fidelity
+[   9.81m] [INFO ] ==============================================================================
+[   9.87m] [INFO ]   surrogate monotonicity (fitness vs subset size): search=+0.456, reference=-0.010; agreement rho=+0.083
+[   9.87m] [INFO ]   verdict: the search surrogate's fitness increases monotonically with subset informativeness while the boosted reference does not, so the reference is the less reliable evaluator on this sample size
+[   9.87m] [INFO ] ==============================================================================
+[   9.87m] [INFO ] STAGE 10/19 - metaheuristic feature selection
+[   9.87m] [INFO ] ==============================================================================
+[   9.87m] [INFO ]   nested FS: 7 methods x 5 outer folds x 8 seeds = 280 runs, budget 620 unique evaluations each
+[ 110.69m] [INFO ]   selector carried forward (best INNER fitness): GWO -> held-out macro F1 0.9935, 10.0 features, 5.9 sensors
+[ 110.69m] [INFO ]   (best on held-out folds was GA, reported descriptively only)
+[ 110.69m] [INFO ] ==============================================================================
+[ 110.69m] [INFO ] STAGE 11/19 - objective sensitivity
+[ 110.69m] [INFO ] ==============================================================================
+[ 120.98m] [INFO ]   objective sensitivity (mean over optimisers and seeds):
+[ 120.98m] [INFO ]     accuracy_only       15.7 feats   5.7 sensors  abs_T= 5.2 rel_T= 2.7 dead= 3.5
+[ 120.98m] [INFO ]     balanced            26.4 feats   7.2 sensors  abs_T= 7.2 rel_T= 4.9 dead= 6.7
+[ 120.98m] [INFO ]     robustness_heavy    26.6 feats   7.3 sensors  abs_T= 6.8 rel_T= 5.2 dead= 7.0
+[ 120.98m] [INFO ] ==============================================================================
+[ 120.98m] [INFO ] STAGE 12/19 - hyperparameter search
+[ 120.98m] [INFO ] ==============================================================================
+[ 155.08m] [INFO ]   tuning summary: Defaults=0.9727; GA=0.9785; PSO=0.9771; RandomSearch=0.9758
+[ 155.08m] [INFO ] ==============================================================================
+[ 155.08m] [INFO ] STAGE 13/19 - imbalance treatments
+[ 155.08m] [INFO ] ==============================================================================
+[ 156.15m] [INFO ]   best-to-worst spread across treatments: 0.0121 macro F1
+[ 156.15m] [INFO ] ==============================================================================
+[ 156.15m] [INFO ] STAGE 14/19 - robustness battery
+[ 156.15m] [INFO ] ==============================================================================
+[ 156.15m] [INFO ]   calibrating the screen: 2 genuine signals x 7 jitter sizes x 20 draws
+[ 158.02m] [INFO ]   screen jitter set to sigma 16 counts (genuine relative temperature tolerates 16.0; phase currents tolerate 24.0); 20 draws per verdict
+[ 164.30m] [INFO ]   confound screen (sigma 16, mean of 20 draws): 7 of 11 candidate subsets lose more than 0.15 macro F1 when the per-recording offset is scrambled
+[ 164.30m] [INFO ]   most robust on held-out perturbations: RelativeTemp (mean 0.9781, worst 0.7736, 33 features, 5 sensors)
+[ 164.30m] [INFO ] ==============================================================================
+[ 164.30m] [INFO ] STAGE 15/19 - recording-centring control
+[ 164.30m] [INFO ] ==============================================================================
+[ 165.94m] [INFO ]   centring control (lower bound): AllFeatures(81) 0.996->0.935; consensus:PSO 0.993->0.872; consensus:FeatureSetHybrid 0.994->0.871
+[ 165.94m] [INFO ] ==============================================================================
+[ 165.94m] [INFO ] STAGE 16/19 - final model
+[ 165.94m] [INFO ] ==============================================================================
+[ 165.94m] [WARN ] confound screen rejected 8 higher-fitness subset(s) before settling on 'NoDeadSensors': consensus:GWO, consensus:GWO, consensus:GA, consensus:FOA
+[ 166.80m] [INFO ]   FINAL: ExtraTrees on 'NoDeadSensors' (57 features, 5 sensors) blocked macro F1 = 0.9936 +/- 0.0127  [95% CI 0.9906, 0.9955]
+[ 166.80m] [INFO ] ==============================================================================
+[ 166.80m] [INFO ] STAGE 17/19 - statistical inference
+[ 166.80m] [INFO ] ==============================================================================
+[ 166.80m] [INFO ]   Friedman over 12 classifiers: chi2=121.9692, p=7.28e-21; CD=3.7261
+[ 166.80m] [INFO ]   Friedman over 7 FS methods on 40 paired runs: p=0.251
+[ 166.87m] [INFO ] ==============================================================================
+[ 166.87m] [INFO ] STAGE 18/19 - planted-confound control
+[ 166.87m] [INFO ] ==============================================================================
+[ 166.87m] [INFO ]   planted fingerprint on VD: 9 magnitudes x 10 replicates x 2 subsets; screen = mean of 20 draws at the calibrated sigma 16
+[ 171.68m] [INFO ]   .. planted dose-response 1/9 (11%)
+[ 176.45m] [INFO ]   .. planted dose-response 2/9 (22%)
+[ 181.23m] [INFO ]   .. planted dose-response 3/9 (33%)
+[ 186.02m] [INFO ]   .. planted dose-response 4/9 (44%)
+[ 190.77m] [INFO ]   .. planted dose-response 5/9 (56%)
+[ 195.52m] [INFO ]   .. planted dose-response 6/9 (67%)
+[ 200.20m] [INFO ]   .. planted dose-response 7/9 (78%)
+[ 204.86m] [INFO ]   .. planted dose-response 8/9 (89%)
+[ 209.54m] [INFO ]   .. planted dose-response 9/9 (100%)
+[ 209.56m] [INFO ]   planted selection at delta=16: 2 methods x 5 folds x 2 seeds, budget 620
+[ 217.88m] [INFO ]   sensitivity: detected in 100% of replicates at delta=16; reliable band 1 to 128 counts
+[ 217.88m] [INFO ]   exploitation: final configuration drop 0.0 unplanted, up to 0.0 planted
+[ 217.88m] [INFO ]   selection: planted-channel share 0.1258 planted vs 0.0877 unplanted; refused 0.0 planted vs 0.0 unplanted; thermistor-only screen caught 0.05
+[ 217.88m] [INFO ] ==============================================================================
+[ 217.88m] [INFO ] STAGE 19/19 - figures and workbook
+[ 217.88m] [INFO ] ==============================================================================
+[ 218.11m] [INFO ]   32 figures written (0 failed) -> figures.zip
+[ 218.11m] [INFO ]   workbook written: results.xlsx (63 sheets)
+[ 218.21m] [INFO ]   paper figures: 5 written, 0 failed -> /Users/chinmayakumarpalo/Desktop/PMSM_Experiment/pmsm_results_20261219_201337/paper_figures
+[ 218.21m] [INFO ] ==============================================================================
+[ 218.21m] [INFO ] DONE
+[ 218.21m] [INFO ] ==============================================================================
+[ 218.21m] [INFO ] workbook : /Users/chinmayakumarpalo/Desktop/PMSM_Experiment/pmsm_results_20261219_201337/results.xlsx
+[ 218.21m] [INFO ] figures  : /Users/chinmayakumarpalo/Desktop/PMSM_Experiment/pmsm_results_20261219_201337/figures.zip
+[ 218.21m] [INFO ] paper    : /Users/chinmayakumarpalo/Desktop/PMSM_Experiment/pmsm_results_20261219_201337/paper_figures
+[ 218.21m] [INFO ] total    : 218.2 minutes
+[ 218.21m] [INFO ] warnings : 1 (see the log and manifest)

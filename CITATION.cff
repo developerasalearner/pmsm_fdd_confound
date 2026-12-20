@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+title: >-
+  A perturbation-based confound screen for feature selection in PMSM inverter
+  fault diagnosis
+message: >-
+  If you use this software or these results, please cite both this repository
+  and the underlying dataset.
+type: software
+version: 3.0.1
+authors:
+  - given-names: Chinmaya Kumar
+    family-names: Palo
+    affiliation: >-
+      Department of Computer Science and Engineering, Veer Surendra Sai
+      University of Technology (VSSUT), Burla, Odisha, India
+  - given-names: Himansu Sekhar
+    family-names: Behera
+    affiliation: >-
+      Department of Computer Science and Engineering, Veer Surendra Sai
+      University of Technology (VSSUT), Burla, Odisha, India
+keywords:
+  - fault detection and diagnosis
+  - permanent magnet synchronous motor
+  - inverter faults
+  - condition monitoring
+  - feature selection
+  - metaheuristic optimisation
+  - confound screen
+  - evaluation protocol
+  - reproducibility
+license: MIT
+references:
+  - type: data
+    title: >-
+      Comprehensive dataset for fault detection and diagnosis in
+      inverter-driven permanent magnet synchronous motor systems
+    authors:
+      - given-names: Abdelkabir
+        family-names: Bacha
+      - given-names: Ramzi
+        family-names: El Idrissi
+      - given-names: Khalid
+        family-names: Janati Idrissi
+      - given-names: Fatima
+        family-names: Lmai
+    journal: Data in Brief
+    volume: '58'
+    start: '111286'
+    year: 2025
+    doi: 10.1016/j.dib.2025.111286

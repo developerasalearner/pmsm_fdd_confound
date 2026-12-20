@@ -1,0 +1,33 @@
+{
+  "state": "completed",
+  "stage_index": 19,
+  "total_stages": 19,
+  "current_stage": "figures and workbook",
+  "elapsed_minutes": 218.21,
+  "updated_utc": "2026-12-19T18:21:50+00:00",
+  "pid": 9237,
+  "completed_stages": {
+    "setup and provenance": 0.0,
+    "dataset description": 0.0,
+    "confound diagnostics": 0.0,
+    "window viability and feature catalogue": 0.2,
+    "classifier baselines": 412.7,
+    "sensor modality arms (physics check)": 82.1,
+    "leakage ablation": 75.7,
+    "temperature representation ablation": 18.0,
+    "surrogate fidelity": 3.6,
+    "metaheuristic feature selection": 6049.2,
+    "objective sensitivity": 617.2,
+    "hyperparameter search": 2046.2,
+    "imbalance treatments": 63.9,
+    "robustness battery": 489.3,
+    "recording-centring control": 98.5,
+    "final model": 51.5,
+    "statistical inference": 4.2,
+    "planted-confound control": 3060.3,
+    "figures and workbook": 19.8
+  },
+  "warnings": [
+    "confound screen rejected 8 higher-fitness subset(s) before settling on 'NoDeadSensors': consensus:GWO, consensus:GWO, consensus:GA, consensus:FOA"
+  ]
+}

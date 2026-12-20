@@ -1,0 +1,38 @@
+# Exact versions behind the committed run (Python 3.12). Pinned so that a
+# re-run reproduces every number in docs/RESULTS.md.
+
+# Core - required
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.0
+scikit-learn==1.9.1
+matplotlib==3.11.2
+joblib==1.6.0
+openpyxl==3.1.5
+xlsxwriter==3.3.1
+
+# Imbalance treatments - without it only 'none' and 'class_weight' are evaluated
+imbalanced-learn==0.14.2
+sklearn-compat==0.1.6
+
+# Optional gradient boosters. The script detects their absence, drops those two
+# models from the comparison and continues. On macOS they need OpenMP first:
+#   brew install libomp
+xgboost==3.4.1
+lightgbm==4.7.0
+
+# Dependencies of the above, pinned to the same environment
+threadpoolctl==3.7.0
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.68.0
+kiwisolver==1.5.1
+pillow==13.0.0
+pyparsing==3.3.3
+packaging==26.3
+et-xmlfile==2.0.0
+python-dateutil==3.0.0
+six==1.17.0
+tzdata==2026.6
+narwhals==2.28.0
+cloudpickle==3.1.2

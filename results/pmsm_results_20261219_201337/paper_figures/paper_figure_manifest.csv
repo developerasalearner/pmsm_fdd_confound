@@ -1,0 +1,6 @@
+figure,source_sheets,width_mm,height_mm,files
+Fig3_acquisition_drift,04d_Acquisition_Time_Drift,174.0,84.0,"Fig3_acquisition_drift.pdf, Fig3_acquisition_drift.eps, Fig3_acquisition_drift.tiff, Fig3_acquisition_drift.png"
+Fig4_confound_screen,17d_Confound_Screen,174.0,91.2,"Fig4_confound_screen.pdf, Fig4_confound_screen.eps, Fig4_confound_screen.tiff, Fig4_confound_screen.png"
+Fig5_size_vs_drop,17b_Robustness_Summary,174.0,92.0,"Fig5_size_vs_drop.pdf, Fig5_size_vs_drop.eps, Fig5_size_vs_drop.tiff, Fig5_size_vs_drop.png"
+Fig6_nemenyi_cd,"26_Friedman_FS_Ranks, 30_Omnibus_Tests",174.0,62.0,"Fig6_nemenyi_cd.pdf, Fig6_nemenyi_cd.eps, Fig6_nemenyi_cd.tiff, Fig6_nemenyi_cd.png"
+Fig7_planted_control,"17f_Planted_Summary, 17c2_Screen_Calibration",174.0,70.0,"Fig7_planted_control.pdf, Fig7_planted_control.eps, Fig7_planted_control.tiff, Fig7_planted_control.png"
